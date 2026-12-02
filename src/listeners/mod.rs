@@ -1,8 +1,14 @@
 use laravel::event::{Event, listener};
 
-use crate::events::ExampleEvent;
+use crate::actions::gift_cards;
+use crate::events::OrderShipped;
+use crate::models::Order;
 
-#[listener]
-pub async fn handle_example(event: Event<ExampleEvent>) {
-    tracing::info!(id = event.id, "Example event received");
+#[listener(queued)]
+pub async fn reward_gift_card(event: Event<OrderShipped>) -> laravel::Result<()> {
+    let order = Order::find_or_fail(event.order_id).await?;
+
+    gift_cards::create_for_customer(order.user_id).await?;
+
+    Ok(())
 }

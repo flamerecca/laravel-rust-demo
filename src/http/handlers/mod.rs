@@ -5,6 +5,7 @@ pub mod first_bad_version;
 pub mod numbers;
 pub mod roman;
 pub mod sequences;
+pub mod shipped_orders;
 pub mod short_url_domain_owners;
 pub mod short_url_tags;
 pub mod short_urls;
