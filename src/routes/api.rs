@@ -1,7 +1,10 @@
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::{customers, day_of_the_week, first_bad_version, numbers, roman, sequences, signatures, slow_order, submissions};
+use crate::http::handlers::{
+    customers, day_of_the_week, domain_owners, first_bad_version, numbers, roman, sequences, short_url_domain_owners,
+    short_url_tags, short_urls, signatures, slow_order, submissions,
+};
 
 pub fn routes(route: &mut Router) {
     route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
@@ -36,4 +39,19 @@ pub fn routes(route: &mut Router) {
     route.put("/customers/{id}", customers::update);
     route.patch("/customers/{id}", customers::patch);
     route.delete("/customers/{id}", customers::destroy);
+
+    route.get("/short-urls", short_urls::index);
+    route.post("/short-urls", short_urls::store);
+    route.get("/short-urls/{id}", short_urls::show);
+    route.put("/short-urls/{id}", short_urls::update);
+    route.delete("/short-urls/{id}", short_urls::destroy);
+    route.put("/short-urls/{id}/tags", short_url_tags::update);
+    route.get("/short-urls/{id}/domain-owner", short_url_domain_owners::show);
+    route.patch("/short-urls/{id}/domain-owner", short_url_domain_owners::update);
+
+    route.get("/domain-owners", domain_owners::index);
+    route.post("/domain-owners", domain_owners::store);
+    route.get("/domain-owners/{id}", domain_owners::show);
+    route.patch("/domain-owners/{id}", domain_owners::update);
+    route.delete("/domain-owners/{id}", domain_owners::destroy);
 }
