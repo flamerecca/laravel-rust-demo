@@ -25,7 +25,15 @@ impl Locale {
 
     fn names(self) -> [&'static str; 7] {
         match self {
-            Self::En => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            Self::En => [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+            ],
             Self::ZhTw => ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
             Self::Ja => ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
         }

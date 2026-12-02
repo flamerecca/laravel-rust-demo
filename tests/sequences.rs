@@ -46,8 +46,16 @@ async fn valid_parentheses_are_reported(app: Application) {
 
 #[laravel::test]
 async fn parentheses_input_is_validated(app: Application) {
-    for body in [json!({}), json!({ "input": "" }), json!({ "input": "(a)" }), json!({ "input": "(".repeat(1001) })] {
-        app.post("/api/valid-parentheses").json(body).await.assert_unprocessable();
+    for body in [
+        json!({}),
+        json!({ "input": "" }),
+        json!({ "input": "(a)" }),
+        json!({ "input": "(".repeat(1001) }),
+    ] {
+        app.post("/api/valid-parentheses")
+            .json(body)
+            .await
+            .assert_unprocessable();
     }
 }
 

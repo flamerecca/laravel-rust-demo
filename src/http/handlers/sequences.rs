@@ -49,7 +49,9 @@ pub async fn valid_parentheses(request: Request) -> Response {
 
     let only_brackets = input.chars().all(|symbol| "(){}[]".contains(symbol));
     if !only_brackets || input.chars().count() > MAX_PARENTHESES_LENGTH {
-        return unprocessable(errors("The 'input' field must only contain (), {}, [] and at most 1000 characters."));
+        return unprocessable(errors(
+            "The 'input' field must only contain (), {}, [] and at most 1000 characters.",
+        ));
     }
 
     Json(json!({ "input": input, "valid": sequences::is_valid_parentheses(input) })).into_response()

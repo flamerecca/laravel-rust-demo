@@ -24,6 +24,8 @@ async fn locale_defaults_to_english(app: Application) {
 
 #[laravel::test]
 async fn unsupported_locale_and_missing_dates_are_rejected(app: Application) {
-    app.get("/api/v3/day-of-the-week?dates[]=2025-04-22&locale=fr").await.assert_unprocessable();
+    app.get("/api/v3/day-of-the-week?dates[]=2025-04-22&locale=fr")
+        .await
+        .assert_unprocessable();
     app.get("/api/v3/day-of-the-week").await.assert_unprocessable();
 }

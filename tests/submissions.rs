@@ -2,7 +2,10 @@ use laravel::http::client::Attachment;
 use laravel::testing::prelude::*;
 
 fn pdf() -> Attachment {
-    Attachment::from_data(b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF".to_vec(), "homework.pdf")
+    Attachment::from_data(
+        b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF".to_vec(),
+        "homework.pdf",
+    )
 }
 
 #[laravel::test]

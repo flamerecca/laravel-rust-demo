@@ -11,7 +11,7 @@ async fn shipping_an_order_dispatches_the_event(app: Application) -> laravel::Re
     let order = Order::factory().for_(Order::user, &user).create().await?;
     let events = event::fake();
 
-    app.post(&format!("/api/orders/{}/shipped", order.id))
+    app.post(format!("/api/orders/{}/shipped", order.id))
         .await
         .assert_ok()
         .assert_json_path("status", "shipped");
@@ -28,7 +28,7 @@ async fn the_reward_listener_is_queued(app: Application) -> laravel::Result<()> 
     let order = Order::factory().for_(Order::user, &user).create().await?;
     let queue = queue::fake();
 
-    app.post(&format!("/api/orders/{}/shipped", order.id)).await.assert_ok();
+    app.post(format!("/api/orders/{}/shipped", order.id)).await.assert_ok();
 
     queue.assert_pushed_where::<Queued<reward_gift_card>>(|job| job.order_id == order.id);
 
@@ -41,7 +41,9 @@ async fn an_order_cannot_ship_twice(app: Application) -> laravel::Result<()> {
     let order = Order::factory().shipped().for_(Order::user, &user).create().await?;
     let events = event::fake();
 
-    app.post(&format!("/api/orders/{}/shipped", order.id)).await.assert_unprocessable();
+    app.post(format!("/api/orders/{}/shipped", order.id))
+        .await
+        .assert_unprocessable();
 
     events.assert_nothing_dispatched();
 

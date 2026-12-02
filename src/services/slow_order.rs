@@ -22,9 +22,15 @@ pub struct SlowOrderResult {
 
 pub async fn check(base_url: &str, user: &str, usd: i64, date: &str) -> laravel::Result<SlowOrderResult> {
     let (user_check, exchange, date_check) = task::try_join!(
-        client::get(format!("{base_url}/user-check")).query([("user", user)]).send(),
-        client::get(format!("{base_url}/exchange-rate")).query([("usd", usd.to_string())]).send(),
-        client::get(format!("{base_url}/date-check")).query([("date", date)]).send(),
+        client::get(format!("{base_url}/user-check"))
+            .query([("user", user)])
+            .send(),
+        client::get(format!("{base_url}/exchange-rate"))
+            .query([("usd", usd.to_string())])
+            .send(),
+        client::get(format!("{base_url}/date-check"))
+            .query([("date", date)])
+            .send(),
     )?;
 
     for response in [&user_check, &exchange, &date_check] {

@@ -42,11 +42,14 @@ async fn updating_tags_replaces_the_old_ones(app: Application) -> laravel::Resul
         .assert_ok()
         .assert_json_path("domain_tags", json!(["promotion"]));
 
-    app.get(&format!("/api/short-urls/{}", short_url.id))
+    app.get(format!("/api/short-urls/{}", short_url.id))
         .await
         .assert_json_path("domain_tags", json!(["promotion"]));
 
-    app.put(&url).json(json!({ "domain_tags": [] })).await.assert_json_path("domain_tags", json!([]));
+    app.put(&url)
+        .json(json!({ "domain_tags": [] }))
+        .await
+        .assert_json_path("domain_tags", json!([]));
 
     Ok(())
 }

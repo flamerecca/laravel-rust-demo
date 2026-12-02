@@ -3,7 +3,10 @@ use laravel::testing::prelude::*;
 
 fn upstream() -> client::HttpFake {
     client::fake()
-        .with("*/user-check*", json!({ "user": "Alice", "response": "user information has been verified" }))
+        .with(
+            "*/user-check*",
+            json!({ "user": "Alice", "response": "user information has been verified" }),
+        )
         .with("*/exchange-rate*", json!({ "usd": 30, "twd": 900 }))
         .with("*/date-check*", json!({ "date": "2025-05-02", "isChecked": true }))
 }

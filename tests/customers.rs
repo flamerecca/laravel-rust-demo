@@ -18,15 +18,17 @@ async fn a_customer_is_created_with_encrypted_columns(app: Application) {
         .assert_json_path("email", "emiliano67@example.com")
         .assert_json_path("phone", "******2662");
 
-    app.assert_database_missing("customers", json!({ "email": "emiliano67@example.com" })).await;
-    app.assert_database_missing("customers", json!({ "phone": "0923562662" })).await;
+    app.assert_database_missing("customers", json!({ "email": "emiliano67@example.com" }))
+        .await;
+    app.assert_database_missing("customers", json!({ "phone": "0923562662" }))
+        .await;
 }
 
 #[laravel::test]
 async fn a_customer_can_be_shown(app: Application) -> laravel::Result<()> {
     let customer = Customer::factory().create().await?;
 
-    app.get(&format!("/api/customers/{}", customer.id))
+    app.get(format!("/api/customers/{}", customer.id))
         .await
         .assert_ok()
         .assert_json_path("id", customer.id)
@@ -58,7 +60,7 @@ async fn put_replaces_every_field(app: Application) -> laravel::Result<()> {
 async fn patch_changes_only_what_is_sent(app: Application) -> laravel::Result<()> {
     let customer = Customer::factory().create().await?;
 
-    app.patch(&format!("/api/customers/{}", customer.id))
+    app.patch(format!("/api/customers/{}", customer.id))
         .json(json!({ "phone": "0923563652" }))
         .await
         .assert_ok()
@@ -86,7 +88,10 @@ async fn a_deleted_customer_is_gone(app: Application) -> laravel::Result<()> {
 #[laravel::test]
 async fn customers_are_filtered_and_paginated(app: Application) -> laravel::Result<()> {
     for name in ["Alice Smith", "Alice Jones", "Bob Brown"] {
-        Customer::factory().state(move |customer, _| customer.name(name)).create().await?;
+        Customer::factory()
+            .state(move |customer, _| customer.name(name))
+            .create()
+            .await?;
     }
 
     app.get("/api/customers?keyword=Alice&per_page=1")

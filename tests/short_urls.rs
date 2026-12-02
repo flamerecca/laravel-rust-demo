@@ -22,7 +22,9 @@ async fn the_active_window_defaults_to_one_year(app: Application) {
         .await
         .assert_created()
         .assert_json_path("started_at", today.to_string())
-        .assert_json_path_where("ended_at", move |ended: String| ended != today.to_string() && ended.starts_with(&(today.year() + 1).to_string()));
+        .assert_json_path_where("ended_at", move |ended: String| {
+            ended != today.to_string() && ended.starts_with(&(today.year() + 1).to_string())
+        });
 }
 
 #[laravel::test]
@@ -43,15 +45,21 @@ async fn activation_settings_can_be_given(app: Application) {
 
 #[laravel::test]
 async fn invalid_urls_are_rejected(app: Application) {
-    app.post("/api/short-urls").json(json!({ "original_url": "not a url" })).await.assert_invalid(&["original_url"]);
-    app.post("/api/short-urls").json(json!({})).await.assert_invalid(&["original_url"]);
+    app.post("/api/short-urls")
+        .json(json!({ "original_url": "not a url" }))
+        .await
+        .assert_invalid(&["original_url"]);
+    app.post("/api/short-urls")
+        .json(json!({}))
+        .await
+        .assert_invalid(&["original_url"]);
 }
 
 #[laravel::test]
 async fn updating_the_url_keeps_the_slug(app: Application) -> laravel::Result<()> {
     let short_url = ShortUrl::factory().create().await?;
 
-    app.put(&format!("/api/short-urls/{}", short_url.id))
+    app.put(format!("/api/short-urls/{}", short_url.id))
         .json(json!({ "original_url": "https://www.new-url.com" }))
         .await
         .assert_ok()
@@ -67,7 +75,10 @@ async fn a_short_url_can_be_deleted(app: Application) -> laravel::Result<()> {
     let url = format!("/api/short-urls/{}", short_url.id);
 
     app.delete(&url).await.assert_no_content();
-    app.get(&url).await.assert_not_found().assert_json(json!({ "error": "Short URL not found." }));
+    app.get(&url)
+        .await
+        .assert_not_found()
+        .assert_json(json!({ "error": "Short URL not found." }));
 
     Ok(())
 }

@@ -10,7 +10,11 @@ async fn integers_convert_to_roman(app: Application) {
 
 #[laravel::test]
 async fn out_of_range_integers_are_rejected(app: Application) {
-    for url in ["/api/convert-to-roman?number=0", "/api/convert-to-roman?number=4000", "/api/convert-to-roman?number=x"] {
+    for url in [
+        "/api/convert-to-roman?number=0",
+        "/api/convert-to-roman?number=4000",
+        "/api/convert-to-roman?number=x",
+    ] {
         app.get(url).await.assert_unprocessable();
     }
 }
@@ -25,6 +29,8 @@ async fn roman_numerals_convert_to_integers(app: Application) {
 
 #[laravel::test]
 async fn malformed_roman_numerals_are_rejected(app: Application) {
-    app.get("/api/roman-convert-to-integer?roman=IIII").await.assert_unprocessable();
+    app.get("/api/roman-convert-to-integer?roman=IIII")
+        .await
+        .assert_unprocessable();
     app.get("/api/roman-convert-to-integer").await.assert_unprocessable();
 }

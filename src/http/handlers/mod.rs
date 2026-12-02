@@ -2,6 +2,7 @@ pub mod customers;
 pub mod day_of_the_week;
 pub mod domain_owners;
 pub mod first_bad_version;
+pub mod mahjong;
 pub mod numbers;
 pub mod roman;
 pub mod sequences;

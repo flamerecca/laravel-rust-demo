@@ -2,8 +2,8 @@ use laravel::prelude::*;
 use serde_json::json;
 
 use crate::http::handlers::{
-    customers, day_of_the_week, domain_owners, first_bad_version, numbers, roman, sequences, shipped_orders, short_url_domain_owners,
-    short_url_tags, short_urls, signatures, slow_order, submissions,
+    customers, day_of_the_week, domain_owners, first_bad_version, mahjong, numbers, roman, sequences, shipped_orders,
+    short_url_domain_owners, short_url_tags, short_urls, signatures, slow_order, submissions,
 };
 
 pub fn routes(route: &mut Router) {
@@ -56,4 +56,7 @@ pub fn routes(route: &mut Router) {
     route.delete("/domain-owners/{id}", domain_owners::destroy);
 
     route.post("/orders/{order}/shipped", shipped_orders::store);
+
+    route.post("/mahjong/v6/check-winning", mahjong::check_winning);
+    route.post("/mahjong/v6/analyze-discard", mahjong::analyze_discard);
 }

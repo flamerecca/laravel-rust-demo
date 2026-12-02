@@ -87,7 +87,11 @@ pub async fn destroy(Params(id): Params<i64>) -> laravel::Result<Response> {
 }
 
 pub async fn find_with_tags(id: i64) -> laravel::Result<Option<ShortUrl>> {
-    ShortUrl::query().with(ShortUrl::domain_tags).filter(ShortUrl::id.eq(id)).first().await
+    ShortUrl::query()
+        .with(ShortUrl::domain_tags)
+        .filter(ShortUrl::id.eq(id))
+        .first()
+        .await
 }
 
 pub async fn sync_tags(short_url: &ShortUrl, names: &[String]) -> laravel::Result<()> {

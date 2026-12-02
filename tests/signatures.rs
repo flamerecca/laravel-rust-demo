@@ -11,7 +11,8 @@ async fn a_visitor_can_sign(app: Application) {
         .assert_json_path("phone", json!(null))
         .assert_json_path("comment", "支持這個活動！");
 
-    app.assert_database_has("signatures", json!({ "email": "david.chen@example.com" })).await;
+    app.assert_database_has("signatures", json!({ "email": "david.chen@example.com" }))
+        .await;
 }
 
 #[laravel::test]

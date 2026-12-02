@@ -14,6 +14,9 @@ pub struct SlowApi {
 
 #[derive(Debug, Clone, Section)]
 pub struct BadVersionApi {
-    #[env("BAD_VERSION_API_URL", default = "https://laravelslowapi-main-j3y6l3.laravel.cloud/api")]
+    #[env(
+        "BAD_VERSION_API_URL",
+        default = "https://laravelslowapi-main-j3y6l3.laravel.cloud/api"
+    )]
     pub url: String,
 }

@@ -10,7 +10,10 @@ pub async fn store(mut order: Order) -> laravel::Result<Response> {
         return Ok(invalid("The order has already been shipped."));
     }
 
-    update!(order { status: OrderStatus::Shipped }).await?;
+    update!(order {
+        status: OrderStatus::Shipped
+    })
+    .await?;
 
     OrderShipped { order_id: order.id }.dispatch().await?;
 

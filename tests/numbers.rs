@@ -26,7 +26,12 @@ async fn gcd_returns_the_greatest_common_divisor(app: Application) {
 
 #[laravel::test]
 async fn gcd_rejects_non_positive_numbers(app: Application) {
-    for url in ["/api/gcd?a=0&b=5", "/api/gcd?a=-3&b=5", "/api/gcd?a=x&b=5", "/api/gcd?a=3"] {
+    for url in [
+        "/api/gcd?a=0&b=5",
+        "/api/gcd?a=-3&b=5",
+        "/api/gcd?a=x&b=5",
+        "/api/gcd?a=3",
+    ] {
         app.get(url).await.assert_unprocessable().assert_json(json!({
             "error": "Invalid input. Parameters a and b must be positive integers."
         }));
