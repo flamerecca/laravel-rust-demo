@@ -17,6 +17,22 @@ Laravel for Rust is a full-stack web framework built for ambitious applications.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## 已實作的 API
+
+規格位於 `docs/API` 與 `docs/mahjong`，路徑皆在 `/api` 之下，完整清單請執行 `laravel route:list`。
+
+| 類別 | 路徑 |
+| :--- | :--- |
+| 數字判斷 | `/is-prime`、`/gcd`、`/is-power-of-two`、`/is-power-of-three`、`/is-power-of-four`、`/leap-year`、`/three-divisors` |
+| 羅馬數字 | `/convert-to-roman`、`/roman-convert-to-integer` |
+| 陣列與字串 | `/shuffle`、`/transform-array-by-parity`、`/valid-parentheses`、`/v2/fizzbuzz` |
+| 日期 | `/v3/day-of-the-week` |
+| 外部 API | `/first-bad-version`、`/slow-order` |
+| 上傳與連署 | `/submissions`、`/signatures` |
+| 資源 | `/customers`、`/short-urls`、`/domain-owners` |
+| 事件 | `/orders/{order}/shipped` |
+| 台式麻將 | `/mahjong/v6/check-winning`、`/mahjong/v6/analyze-discard` |
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
