@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::{day_of_the_week, first_bad_version, numbers, roman, sequences, slow_order, submissions};
+use crate::http::handlers::{customers, day_of_the_week, first_bad_version, numbers, roman, sequences, signatures, slow_order, submissions};
 
 pub fn routes(route: &mut Router) {
     route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
@@ -27,4 +27,13 @@ pub fn routes(route: &mut Router) {
     route.get("/first-bad-version", first_bad_version::index);
     route.post("/slow-order", slow_order::store);
     route.post("/submissions", submissions::store);
+
+    route.post("/signatures", signatures::store);
+
+    route.get("/customers", customers::index);
+    route.post("/customers", customers::store);
+    route.get("/customers/{id}", customers::show);
+    route.put("/customers/{id}", customers::update);
+    route.patch("/customers/{id}", customers::patch);
+    route.delete("/customers/{id}", customers::destroy);
 }
